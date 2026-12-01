@@ -4,7 +4,9 @@
 
   const I18N = {
     zh_CN: {
-      lang_btn: '繁體',
+      lang_btn: '简体',
+      theme_light: '浅色',
+      theme_dark: '暗夜',
       menu_profile: '个人中心',
       menu_orders: '我的订单',
       menu_traffic: '流量明细',
@@ -49,9 +51,19 @@
       order_confirm: '确认订单',
       plan_label: '套餐',
       period_label: '周期',
+      period_month: '月付',
+      period_quarter: '季付',
+      period_half_year: '半年付',
+      period_year: '年付',
+      period_two_year: '两年付',
+      period_three_year: '三年付',
+      period_onetime: '一次性',
+      period_reset: '流量重置',
       coupon_label: '优惠券（选填）',
       coupon_placeholder: '输入优惠码',
       verify_coupon: '核验优惠码',
+      coupon_applied: '已应用优惠券',
+      coupon_invalid: '优惠券无效',
       subtotal: '商品小计',
       discount: '优惠抵扣',
       payable: '应付金额',
@@ -59,6 +71,7 @@
       order_created: '订单已创建',
       order_no: '订单号：',
       pay_method: '支付方式',
+      default_checkout: '余额支付 / 默认结算',
       pay_now: '立即支付',
       pay_pending: '待支付',
       pay_paid: '已完成',
@@ -85,6 +98,9 @@
       send_reply: '发送回复',
       status_open: '处理中',
       status_closed: '已关闭',
+      no_messages: '暂无消息记录',
+      staff_label: '客服 / 管理员',
+      me_label: '我',
       traffic_detail_title: '流量明细',
       traffic_upload: '累计上传',
       traffic_download: '累计下载',
@@ -131,10 +147,34 @@
       telegram_bind: 'Telegram 绑定',
       tg_bound: '已绑定',
       tg_unbound: '未绑定',
-      bind_tg_btn: '获取绑定命令'
+      tg_group: 'Telegram 群组',
+      notice_title: '提示',
+      success_title: '成功',
+      login_failed: '登录失败',
+      enter_email_first: '请先输入邮箱地址',
+      magic_link_sent: '登录链接已发送，请查收邮箱。',
+      magic_link_failed: '无法发送登录链接',
+      op_failed: '操作失败',
+      order_create_failed: '创建订单失败',
+      pay_failed: '支付请求失败',
+      cancel_failed: '取消失败',
+      invalid_amount: '请输入有效的划转金额',
+      transfer_ok: '佣金已成功划转至账户余额。',
+      transfer_failed: '划转失败',
+      pwd_mismatch: '两次输入的新密码不一致',
+      pwd_updated: '登录密码已修改，请重新登录。',
+      pwd_update_failed: '修改密码失败',
+      notify_saved: '通知提醒设置已保存。',
+      save_failed: '保存失败',
+      reply_failed: '回复失败',
+      ticket_create_failed: '提交工单失败',
+      invite_create_failed: '生成邀请码失败',
+      untitled_doc: '未命名文档'
     },
     zh_TW: {
-      lang_btn: '简体',
+      lang_btn: '繁體',
+      theme_light: '淺色',
+      theme_dark: '暗夜',
       menu_profile: '個人中心',
       menu_orders: '我的訂單',
       menu_traffic: '流量明細',
@@ -179,9 +219,19 @@
       order_confirm: '確認訂單',
       plan_label: '方案',
       period_label: '週期',
+      period_month: '月付',
+      period_quarter: '季付',
+      period_half_year: '半年付',
+      period_year: '年付',
+      period_two_year: '兩年付',
+      period_three_year: '三年付',
+      period_onetime: '一次性',
+      period_reset: '流量重置',
       coupon_label: '優惠券（選填）',
       coupon_placeholder: '輸入優惠碼',
       verify_coupon: '核驗優惠碼',
+      coupon_applied: '已套用優惠券',
+      coupon_invalid: '優惠券無效',
       subtotal: '商品小計',
       discount: '優惠折抵',
       payable: '應付金額',
@@ -189,6 +239,7 @@
       order_created: '訂單已建立',
       order_no: '訂單編號：',
       pay_method: '支付方式',
+      default_checkout: '餘額支付 / 預設結算',
       pay_now: '立即支付',
       pay_pending: '待支付',
       pay_paid: '已完成',
@@ -215,6 +266,9 @@
       send_reply: '發送回覆',
       status_open: '處理中',
       status_closed: '已關閉',
+      no_messages: '暫無訊息紀錄',
+      staff_label: '客服 / 管理員',
+      me_label: '我',
       traffic_detail_title: '流量明細',
       traffic_upload: '累計上傳',
       traffic_download: '累計下載',
@@ -261,15 +315,220 @@
       telegram_bind: 'Telegram 綁定',
       tg_bound: '已綁定',
       tg_unbound: '未綁定',
-      bind_tg_btn: '取得綁定指令'
+      tg_group: 'Telegram 群組',
+      notice_title: '提示',
+      success_title: '成功',
+      login_failed: '登入失敗',
+      enter_email_first: '請先輸入信箱地址',
+      magic_link_sent: '登入連結已發送，請查收信箱。',
+      magic_link_failed: '無法發送登入連結',
+      op_failed: '操作失敗',
+      order_create_failed: '建立訂單失敗',
+      pay_failed: '支付請求失敗',
+      cancel_failed: '取消失敗',
+      invalid_amount: '請輸入有效的劃轉金額',
+      transfer_ok: '佣金已成功劃轉至帳戶餘額。',
+      transfer_failed: '劃轉失敗',
+      pwd_mismatch: '兩次輸入的新密碼不一致',
+      pwd_updated: '登入密碼已修改，請重新登入。',
+      pwd_update_failed: '修改密碼失敗',
+      notify_saved: '通知提醒設定已儲存。',
+      save_failed: '儲存失敗',
+      reply_failed: '回覆失敗',
+      ticket_create_failed: '提交工單失敗',
+      invite_create_failed: '生成邀請碼失敗',
+      untitled_doc: '未命名文檔'
+    },
+    en_US: {
+      lang_btn: 'EN',
+      theme_light: 'Light',
+      theme_dark: 'Dark',
+      menu_profile: 'Profile',
+      menu_orders: 'My Orders',
+      menu_traffic: 'Traffic Logs',
+      menu_fullscreen: 'Fullscreen',
+      menu_exit_fullscreen: 'Exit Fullscreen',
+      menu_logout: 'Sign Out',
+      step_user: '01 / USER',
+      login_title: 'Sign In',
+      email_label: 'Email',
+      email_placeholder: 'name@example.com',
+      password_label: 'Password',
+      password_placeholder: 'Enter your password',
+      login_btn: 'Sign In',
+      magic_login_btn: 'Sign in with Email Link',
+      nav_dashboard: 'Dashboard',
+      nav_subscribe: 'Plans',
+      nav_nodes: 'Nodes',
+      nav_invites: 'Invites',
+      nav_docs: 'Docs',
+      nav_orders: 'Orders',
+      nav_traffic: 'Traffic',
+      nav_tickets: 'Tickets',
+      nav_profile: 'Profile',
+      current_plan: 'Current Plan',
+      no_plan: 'No Active Plan',
+      expire_at: 'Expires: ',
+      long_term: 'Lifetime',
+      traffic_used: 'Used / Total Traffic',
+      used_pct: 'Used',
+      balance: 'Account Balance',
+      email_prefix: 'Email: ',
+      sub_link: 'Subscription URL',
+      sub_desc: 'Copy the subscription link below into your client:',
+      copy_link: 'Copy URL',
+      reset_sub: 'Reset URL',
+      copied: 'Copied',
+      copied_desc: 'Subscription URL copied to clipboard.',
+      reset_ok: 'Reset Complete',
+      reset_desc: 'Your subscription URL has been updated.',
+      no_plans: 'No plans available.',
+      buy_now: 'Subscribe Now',
+      order_confirm: 'Confirm Order',
+      plan_label: 'Plan',
+      period_label: 'Billing Cycle',
+      period_month: 'Monthly',
+      period_quarter: 'Quarterly',
+      period_half_year: 'Semi-Annual',
+      period_year: 'Annual',
+      period_two_year: '2 Years',
+      period_three_year: '3 Years',
+      period_onetime: 'One-Time',
+      period_reset: 'Traffic Reset',
+      coupon_label: 'Coupon (Optional)',
+      coupon_placeholder: 'Enter coupon code',
+      verify_coupon: 'Apply',
+      coupon_applied: 'Coupon applied',
+      coupon_invalid: 'Invalid coupon code',
+      subtotal: 'Subtotal',
+      discount: 'Discount',
+      payable: 'Total Due',
+      create_order: 'Place Order',
+      order_created: 'Order Created',
+      order_no: 'Order No: ',
+      pay_method: 'Payment Method',
+      default_checkout: 'Account Balance / Default',
+      pay_now: 'Pay Now',
+      pay_pending: 'Pending',
+      pay_paid: 'Completed',
+      pay_cancelled: 'Cancelled',
+      cancel_order: 'Cancel',
+      no_orders: 'No order history.',
+      my_orders: 'My Orders',
+      node_status: 'Server Nodes',
+      ticket_support: 'Support Tickets',
+      new_ticket: 'New Ticket',
+      ticket_subject: 'Subject',
+      ticket_subject_ph: 'Briefly describe your issue',
+      ticket_level: 'Priority',
+      level_low: 'Low',
+      level_mid: 'Medium',
+      level_high: 'High',
+      ticket_msg: 'Description',
+      ticket_msg_ph: 'Please provide details about your issue...',
+      submit_ticket: 'Submit Ticket',
+      no_tickets: 'No tickets yet. Click "New Ticket" to reach support.',
+      view_detail: 'View / Reply',
+      close_ticket: 'Close Ticket',
+      reply_ph: 'Type your reply...',
+      send_reply: 'Send Reply',
+      status_open: 'Open',
+      status_closed: 'Closed',
+      no_messages: 'No messages yet',
+      staff_label: 'Support Staff',
+      me_label: 'Me',
+      traffic_detail_title: 'Traffic Details',
+      traffic_upload: 'Total Upload',
+      traffic_download: 'Total Download',
+      traffic_total_used: 'Total Used',
+      traffic_remain: 'Remaining',
+      traffic_log_title: 'Daily Traffic Logs',
+      traffic_date: 'Date',
+      traffic_up_col: 'Upload',
+      traffic_down_col: 'Download',
+      traffic_rate_col: 'Rate',
+      traffic_sum_col: 'Daily Total',
+      no_traffic_logs: 'No daily traffic records found.',
+      profile_title: 'Profile',
+      account_info: 'Account Information',
+      account_created: 'Joined',
+      commission_balance: 'Commission Balance',
+      transfer_commission: 'Transfer Commission to Balance',
+      transfer_amount_ph: 'Enter amount',
+      transfer_btn: 'Transfer',
+      notify_settings: 'Notification Preferences',
+      remind_expire: 'Expiration Email Alert',
+      remind_traffic: 'Traffic Usage Email Alert',
+      save_settings: 'Save Settings',
+      change_password: 'Change Password',
+      old_password: 'Current Password',
+      new_password: 'New Password',
+      confirm_password: 'Confirm New Password',
+      update_password_btn: 'Update Password',
+      invite_title: 'My Invites',
+      generate_invite_code: 'Generate Code',
+      invite_link_label: 'Referral Link',
+      copy_invite_link: 'Copy Referral Link',
+      invite_copied: 'Referral link copied to clipboard.',
+      invited_users_count: 'Invited Users',
+      commission_rate_label: 'Commission Rate',
+      invite_codes_list: 'My Invite Codes',
+      no_invite_codes: 'No invite codes yet. Click "Generate Code" to create one.',
+      invite_code_created: 'Invite code generated.',
+      docs_title: 'Documentation',
+      doc_category_label: 'Category',
+      doc_updated_at: 'Updated: ',
+      no_docs: 'No documentation available.',
+      select_doc_hint: 'Select an article from the left to view details.',
+      telegram_bind: 'Telegram',
+      tg_bound: 'Linked',
+      tg_unbound: 'Not Linked',
+      tg_group: 'Telegram Group',
+      notice_title: 'Notice',
+      success_title: 'Success',
+      login_failed: 'Sign in failed',
+      enter_email_first: 'Please enter your email address first',
+      magic_link_sent: 'Login link sent. Please check your inbox.',
+      magic_link_failed: 'Failed to send login link',
+      op_failed: 'Operation failed',
+      order_create_failed: 'Failed to create order',
+      pay_failed: 'Payment request failed',
+      cancel_failed: 'Failed to cancel order',
+      invalid_amount: 'Please enter a valid amount',
+      transfer_ok: 'Commission transferred to account balance.',
+      transfer_failed: 'Transfer failed',
+      pwd_mismatch: 'New passwords do not match',
+      pwd_updated: 'Password updated. Please sign in again.',
+      pwd_update_failed: 'Failed to update password',
+      notify_saved: 'Notification preferences saved.',
+      save_failed: 'Failed to save settings',
+      reply_failed: 'Failed to send reply',
+      ticket_create_failed: 'Failed to create ticket',
+      invite_create_failed: 'Failed to generate invite code',
+      untitled_doc: 'Untitled Document'
     }
   };
 
   let currentLang = localStorage.getItem('xboard_lang') || 'zh_CN';
+  if (!I18N[currentLang]) currentLang = 'zh_CN';
+
+  let colorMode = localStorage.getItem('xboard_color_mode') || 'dark';
+  if (colorMode !== 'light' && colorMode !== 'dark') colorMode = 'dark';
+
   const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.zh_CN[key] || key;
 
+  function applyColorMode() {
+    document.documentElement.classList.remove('dark', 'light');
+    document.documentElement.classList.add(colorMode);
+    const themeBtn = document.getElementById('btn-toggle-theme');
+    if (themeBtn) {
+      themeBtn.textContent = colorMode === 'dark' ? `☀️ ${t('theme_light')}` : `🌙 ${t('theme_dark')}`;
+      themeBtn.title = colorMode === 'dark' ? t('theme_light') : t('theme_dark');
+    }
+  }
+
   function applyStaticI18n() {
-    document.documentElement.lang = currentLang === 'zh_TW' ? 'zh-Hant' : 'zh-CN';
+    document.documentElement.lang = currentLang === 'zh_TW' ? 'zh-Hant' : (currentLang === 'en_US' ? 'en' : 'zh-CN');
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const k = el.getAttribute('data-i18n');
       if (k === 'menu_fullscreen') {
@@ -284,12 +543,14 @@
     if (passInput) passInput.placeholder = t('password_placeholder');
     const langBtn = document.getElementById('btn-toggle-lang');
     if (langBtn) {
-      langBtn.textContent = t('lang_btn');
-      langBtn.classList.toggle('active-lang', currentLang === 'zh_TW');
+      langBtn.textContent = `${t('lang_btn')} ▾`;
     }
+    document.querySelectorAll('#lang-dropdown [data-lang]').forEach((item) => {
+      item.classList.toggle('active-option', item.getAttribute('data-lang') === currentLang);
+    });
+    applyColorMode();
   }
 
-  // 套用主题外观配置
   if (themeCfg.primary_color) {
     document.documentElement.style.setProperty('--accent', themeCfg.primary_color);
   }
@@ -311,7 +572,7 @@
   }
   if (themeCfg.hero_title) {
     const titleEl = document.getElementById('hero-title');
-    if (titleEl) titleEl.textContent = String(themeCfg.hero_title).split('\\n').join('\n');
+    if (titleEl) titleEl.textContent = String(themeCfg.hero_title).replace(/\\n/g, '\n');
   }
   if (themeCfg.hero_tagline) {
     const tagEl = document.getElementById('hero-tagline');
@@ -327,6 +588,8 @@
 
   const loginView = document.getElementById('login-view');
   const dashboardView = document.getElementById('dashboard-view');
+  const langMenuWrapper = document.getElementById('lang-menu-wrapper');
+  const langDropdown = document.getElementById('lang-dropdown');
   const userMenuWrapper = document.getElementById('user-menu-wrapper');
   const userAvatarTrigger = document.getElementById('user-avatar-trigger');
   const userAvatarLetter = document.getElementById('user-avatar-letter');
@@ -354,10 +617,40 @@
     }
   }
 
-  // 头像下拉菜单交互
+  document.getElementById('btn-toggle-theme').onclick = () => {
+    colorMode = colorMode === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('xboard_color_mode', colorMode);
+    applyColorMode();
+  };
+
+  document.getElementById('btn-toggle-lang').onclick = (e) => {
+    e.stopPropagation();
+    const isHidden = langDropdown.classList.contains('hidden');
+    userDropdown.classList.add('hidden');
+    langDropdown.classList.toggle('hidden', !isHidden);
+    document.getElementById('btn-toggle-lang').setAttribute('aria-expanded', String(isHidden));
+  };
+
+  document.querySelectorAll('#lang-dropdown [data-lang]').forEach((btn) => {
+    btn.onclick = () => {
+      const nextLang = btn.getAttribute('data-lang');
+      if (I18N[nextLang]) {
+        currentLang = nextLang;
+        localStorage.setItem('xboard_lang', currentLang);
+        langDropdown.classList.add('hidden');
+        document.getElementById('btn-toggle-lang').setAttribute('aria-expanded', 'false');
+        applyStaticI18n();
+        if (!dashboardView.classList.contains('hidden')) {
+          handleRoute();
+        }
+      }
+    };
+  });
+
   userAvatarTrigger.onclick = (e) => {
     e.stopPropagation();
     const isHidden = userDropdown.classList.contains('hidden');
+    langDropdown.classList.add('hidden');
     userDropdown.classList.toggle('hidden', !isHidden);
     userAvatarTrigger.setAttribute('aria-expanded', String(isHidden));
   };
@@ -366,6 +659,10 @@
     if (!userMenuWrapper.contains(e.target)) {
       userDropdown.classList.add('hidden');
       userAvatarTrigger.setAttribute('aria-expanded', 'false');
+    }
+    if (langMenuWrapper && !langMenuWrapper.contains(e.target)) {
+      langDropdown.classList.add('hidden');
+      document.getElementById('btn-toggle-lang').setAttribute('aria-expanded', 'false');
     }
   });
 
@@ -376,7 +673,6 @@
     };
   });
 
-  // 全屏切换
   btnFullscreen.onclick = () => {
     userDropdown.classList.add('hidden');
     if (!document.fullscreenElement) {
@@ -418,6 +714,22 @@
     passInput.type = passInput.type === 'password' ? 'text' : 'password';
   };
 
+  const panelBaseUrl = String(themeCfg.panel_url || '').replace(/\/+$/, '');
+  const rawApiPrefix = String(themeCfg.api_prefix || '/api/v1').trim();
+  const normalizedApiPrefix = rawApiPrefix
+    ? (rawApiPrefix.startsWith('/') ? rawApiPrefix : '/' + rawApiPrefix).replace(/\/+$/, '')
+    : '/api/v1';
+
+  function resolveApiUrl(endpoint) {
+    let path = String(endpoint || '');
+    if (/^https?:\/\//i.test(path)) return path;
+    if (!path.startsWith('/')) path = '/' + path;
+    if (normalizedApiPrefix !== '/api/v1' && path.startsWith('/api/v1')) {
+      path = normalizedApiPrefix + path.slice('/api/v1'.length);
+    }
+    return panelBaseUrl ? (panelBaseUrl + path) : path;
+  }
+
   async function apiRequest(endpoint, options = {}) {
     const token = getToken();
     const headers = {
@@ -426,17 +738,18 @@
       ...(options.headers || {})
     };
     try {
-      const res = await fetch(endpoint, { ...options, headers });
+      const targetUrl = resolveApiUrl(endpoint);
+      const res = await fetch(targetUrl, { ...options, headers });
       const data = await res.json().catch(() => ({}));
       if (res.status === 401 || res.status === 403) {
-        return { error: 'unauthorized', message: data.message || '未登录或凭证已过期' };
+        return { error: 'unauthorized', message: data.message || 'Unauthorized' };
       }
       if (!res.ok) {
-        return { error: 'http_error', message: data.message || `请求失败 (${res.status})` };
+        return { error: 'http_error', message: data.message || `HTTP ${res.status}` };
       }
       return data;
     } catch (err) {
-      return { error: 'network_error', message: err.message || '网络请求失败' };
+      return { error: 'network_error', message: err.message || 'Network Error' };
     }
   }
 
@@ -454,15 +767,6 @@
     updateAvatarLetter();
     handleRoute();
   }
-
-  document.getElementById('btn-toggle-lang').onclick = () => {
-    currentLang = currentLang === 'zh_CN' ? 'zh_TW' : 'zh_CN';
-    localStorage.setItem('xboard_lang', currentLang);
-    applyStaticI18n();
-    if (!dashboardView.classList.contains('hidden')) {
-      handleRoute();
-    }
-  };
 
   document.getElementById('login-form').onsubmit = async (e) => {
     e.preventDefault();
@@ -484,7 +788,7 @@
       updateAvatarLetter(email);
       showDashboardStage();
     } else {
-      showAuthMessage((res && res.message) || '登录失败');
+      showAuthMessage((res && res.message) || t('login_failed'));
     }
   };
 
@@ -492,7 +796,7 @@
     hideAuthMessage();
     const email = document.getElementById('login-email').value.trim();
     if (!email) {
-      showAuthMessage('请先输入邮箱地址');
+      showAuthMessage(t('enter_email_first'));
       document.getElementById('login-email').focus();
       return;
     }
@@ -510,9 +814,9 @@
     }
     magicBtn.disabled = false;
     if (!res.error) {
-      showAuthMessage('登录链接已发送，请查收邮箱。', true);
+      showAuthMessage(t('magic_link_sent'), true);
     } else {
-      showAuthMessage(res.message || '无法发送登录链接');
+      showAuthMessage(res.message || t('magic_link_failed'));
     }
   };
 
@@ -532,7 +836,8 @@
 
   function formatDate(ts) {
     if (!ts) return t('long_term');
-    return new Date(ts * 1000).toLocaleDateString(currentLang === 'zh_TW' ? 'zh-TW' : 'zh-CN');
+    const locale = currentLang === 'zh_TW' ? 'zh-TW' : (currentLang === 'en_US' ? 'en-US' : 'zh-CN');
+    return new Date(ts * 1000).toLocaleDateString(locale);
   }
 
   function formatMoney(cents) {
@@ -608,21 +913,21 @@
         showModal(t('reset_ok'), `<p>${t('reset_desc')}</p>`);
         renderDashboard();
       } else {
-        showModal('提示', `<p>${res.message || '操作失败'}</p>`);
+        showModal(t('notice_title'), `<p>${res.message || t('op_failed')}</p>`);
       }
     };
   }
 
   function extractPlanPeriods(plan) {
     const map = [
-      { key: 'month_price', period: 'month_price', label: '月付' },
-      { key: 'quarter_price', period: 'quarter_price', label: '季付' },
-      { key: 'half_year_price', period: 'half_year_price', label: '半年付' },
-      { key: 'year_price', period: 'year_price', label: '年付' },
-      { key: 'two_year_price', period: 'two_year_price', label: currentLang === 'zh_TW' ? '兩年付' : '两年付' },
-      { key: 'three_year_price', period: 'three_year_price', label: '三年付' },
-      { key: 'onetime_price', period: 'onetime_price', label: '一次性' },
-      { key: 'reset_price', period: 'reset_price', label: '流量重置' }
+      { key: 'month_price', period: 'month_price', label: t('period_month') },
+      { key: 'quarter_price', period: 'quarter_price', label: t('period_quarter') },
+      { key: 'half_year_price', period: 'half_year_price', label: t('period_half_year') },
+      { key: 'year_price', period: 'year_price', label: t('period_year') },
+      { key: 'two_year_price', period: 'two_year_price', label: t('period_two_year') },
+      { key: 'three_year_price', period: 'three_year_price', label: t('period_three_year') },
+      { key: 'onetime_price', period: 'onetime_price', label: t('period_onetime') },
+      { key: 'reset_price', period: 'reset_price', label: t('period_reset') }
     ];
 
     const list = [];
@@ -638,14 +943,14 @@
 
     if (list.length === 0 && Array.isArray(plan.prices)) {
       const labelMap = {
-        month_price: '月付',
-        quarter_price: '季付',
-        half_year_price: '半年付',
-        year_price: '年付',
-        two_year_price: '两年付',
-        three_year_price: '三年付',
-        onetime_price: '一次性',
-        reset_price: '流量重置'
+        month_price: t('period_month'),
+        quarter_price: t('period_quarter'),
+        half_year_price: t('period_half_year'),
+        year_price: t('period_year'),
+        two_year_price: t('period_two_year'),
+        three_year_price: t('period_three_year'),
+        onetime_price: t('period_onetime'),
+        reset_price: t('period_reset')
       };
       for (const p of plan.prices) {
         if (p && p.period && Number(p.price) > 0) {
@@ -661,7 +966,7 @@
     if (list.length === 0) {
       list.push({
         period: 'month_price',
-        label: '月付',
+        label: t('period_month'),
         price: Number(plan.month_price || 0)
       });
     }
@@ -728,14 +1033,14 @@
           } else {
             discountCents = Number(d.discount_amount || d.value || 0);
           }
-          fb.style.color = '#6ee7b7';
-          fb.textContent = `已应用优惠券 (-${formatMoney(discountCents)})`;
+          fb.style.color = '#10b981';
+          fb.textContent = `${t('coupon_applied')} (-${formatMoney(discountCents)})`;
           document.getElementById('modal-body').innerHTML = renderCheckoutHtml();
           bindCheckoutEvents();
         } else {
           discountCents = 0;
-          fb.style.color = '#fca5a5';
-          fb.textContent = (res && res.message) || '优惠券无效';
+          fb.style.color = '#ef4444';
+          fb.textContent = (res && res.message) || t('coupon_invalid');
         }
       };
 
@@ -764,7 +1069,7 @@
         if (res && !res.error && tradeNo) {
           await openPaymentModal(String(tradeNo));
         } else {
-          errEl.textContent = (res && res.message) || '创建订单失败';
+          errEl.textContent = (res && res.message) || t('order_create_failed');
           errEl.classList.remove('hidden');
         }
       };
@@ -785,7 +1090,7 @@
           <select id="payment-method-select" class="field-input">
             ${methods.length > 0
               ? methods.map(m => `<option value="${m.id}">${m.name} ${m.handling_fee ? `(+${m.handling_fee}%)` : ''}</option>`).join('')
-              : `<option value="0">余额支付 / 默认结算</option>`}
+              : `<option value="0">${t('default_checkout')}</option>`}
           </select>
         </div>
         <div id="pay-error" class="auth-message hidden"></div>
@@ -820,7 +1125,7 @@
         closeModal();
         window.location.hash = '#/orders';
       } else {
-        errEl.textContent = (res && res.message) || '支付请求失败';
+        errEl.textContent = (res && res.message) || t('pay_failed');
         errEl.classList.remove('hidden');
       }
     };
@@ -941,11 +1246,10 @@
     if (res && !res.error) {
       renderOrders();
     } else {
-      showModal('提示', `<p>${res.message || '取消失败'}</p>`);
+      showModal(t('notice_title'), `<p>${res.message || t('cancel_failed')}</p>`);
     }
   };
 
-  // 新增：流量明细页面
   async function renderTraffic() {
     mainView.innerHTML = `<div class="card">...</div>`;
     const [subRes, logRes] = await Promise.all([
@@ -966,12 +1270,12 @@
         <div class="card">
           <div class="stat-label">${t('traffic_upload')} / ${t('traffic_download')}</div>
           <div class="stat-value" style="font-size:22px;">↑ ${formatBytes(up)} · ↓ ${formatBytes(down)}</div>
-          <div class="stat-sub">${t('traffic_total_used')}：${formatBytes(totalUsed)}</div>
+          <div class="stat-sub">${t('traffic_total_used')}: ${formatBytes(totalUsed)}</div>
         </div>
         <div class="card">
           <div class="stat-label">${t('traffic_remain')}</div>
           <div class="stat-value">${formatBytes(remain)}</div>
-          <div class="stat-sub">${t('traffic_used')}：${formatBytes(totalUsed)} / ${formatBytes(totalQuota)}</div>
+          <div class="stat-sub">${t('traffic_used')}: ${formatBytes(totalUsed)} / ${formatBytes(totalQuota)}</div>
         </div>
         <div class="card">
           <div class="stat-label">${t('current_plan')}</div>
@@ -1010,7 +1314,6 @@
     `;
   }
 
-  // 新增：个人中心页面
   async function renderProfile() {
     mainView.innerHTML = `<div class="card">...</div>`;
     const [infoRes, commRes] = await Promise.all([
@@ -1075,16 +1378,15 @@
         </div>
         <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
           <button type="button" class="action-btn" id="btn-save-notify">${t('save_settings')}</button>
-          ${comm.telegram_discuss_link ? `<a href="${comm.telegram_discuss_link}" target="_blank" class="action-btn outline" style="text-decoration:none;">Telegram 群组</a>` : ''}
+          ${comm.telegram_discuss_link ? `<a href="${comm.telegram_discuss_link}" target="_blank" class="action-btn outline" style="text-decoration:none;">${t('tg_group')}</a>` : ''}
         </div>
       </div>
     `;
 
-    // 佣金划转
     document.getElementById('btn-transfer-commission').onclick = async () => {
       const yuan = parseFloat(document.getElementById('transfer-amount-input').value);
       if (!yuan || yuan <= 0) {
-        showModal('提示', '<p>请输入有效的划转金额</p>');
+        showModal(t('notice_title'), `<p>${t('invalid_amount')}</p>`);
         return;
       }
       const res = await apiRequest('/api/v1/user/transfer', {
@@ -1092,21 +1394,20 @@
         body: JSON.stringify({ transfer_amount: Math.round(yuan * 100) })
       });
       if (res && !res.error) {
-        showModal('成功', '<p>佣金已成功划转至账户余额。</p>');
+        showModal(t('success_title'), `<p>${t('transfer_ok')}</p>`);
         renderProfile();
       } else {
-        showModal('提示', `<p>${res.message || '划转失败'}</p>`);
+        showModal(t('notice_title'), `<p>${res.message || t('transfer_failed')}</p>`);
       }
     };
 
-    // 修改密码
     document.getElementById('change-pwd-form').onsubmit = async (e) => {
       e.preventDefault();
       const oldPassword = document.getElementById('old-pwd-input').value;
       const newPassword = document.getElementById('new-pwd-input').value;
       const confirmPassword = document.getElementById('confirm-pwd-input').value;
       if (newPassword !== confirmPassword) {
-        showModal('提示', '<p>两次输入的新密码不一致</p>');
+        showModal(t('notice_title'), `<p>${t('pwd_mismatch')}</p>`);
         return;
       }
       const res = await apiRequest('/api/v1/user/changePassword', {
@@ -1114,15 +1415,14 @@
         body: JSON.stringify({ old_password: oldPassword, new_password: newPassword })
       });
       if (res && !res.error) {
-        showModal('成功', '<p>登录密码已修改，请重新登录。</p>');
+        showModal(t('success_title'), `<p>${t('pwd_updated')}</p>`);
         clearToken();
         showLoginStage();
       } else {
-        showModal('提示', `<p>${res.message || '修改密码失败'}</p>`);
+        showModal(t('notice_title'), `<p>${res.message || t('pwd_update_failed')}</p>`);
       }
     };
 
-    // 保存通知设置
     document.getElementById('btn-save-notify').onclick = async () => {
       const remindExpire = document.getElementById('chk-remind-expire').checked ? 1 : 0;
       const remindTraffic = document.getElementById('chk-remind-traffic').checked ? 1 : 0;
@@ -1131,9 +1431,9 @@
         body: JSON.stringify({ remind_expire: remindExpire, remind_traffic: remindTraffic })
       });
       if (res && !res.error) {
-        showModal('成功', '<p>通知提醒设置已保存。</p>');
+        showModal(t('success_title'), `<p>${t('notify_saved')}</p>`);
       } else {
-        showModal('提示', `<p>${res.message || '保存失败'}</p>`);
+        showModal(t('notice_title'), `<p>${res.message || t('save_failed')}</p>`);
       }
     };
   }
@@ -1147,9 +1447,9 @@
     showModal(ticket.subject || t('ticket_support'), `
       <div>
         <div class="msg-thread" id="ticket-thread">
-          ${messages.length === 0 ? '<p style="font-size:13px;color:var(--text-secondary);">暂无消息记录</p>' : messages.map(m => `
+          ${messages.length === 0 ? `<p style="font-size:13px;color:var(--text-secondary);">${t('no_messages')}</p>` : messages.map(m => `
             <div class="msg-bubble ${m.is_admin ? 'admin' : ''}">
-              <div class="msg-meta">${m.is_admin ? '客服 / 管理員' : '我'} · ${formatDate(m.created_at)}</div>
+              <div class="msg-meta">${m.is_admin ? t('staff_label') : t('me_label')} · ${formatDate(m.created_at)}</div>
               <div>${m.message || ''}</div>
             </div>
           `).join('')}
@@ -1179,7 +1479,7 @@
         if (rRes && !rRes.error) {
           openTicketDetail(ticketId);
         } else {
-          showModal('提示', `<p>${rRes.message || '回复失败'}</p>`);
+          showModal(t('notice_title'), `<p>${rRes.message || t('reply_failed')}</p>`);
         }
       };
 
@@ -1239,7 +1539,7 @@
         closeModal();
         renderTickets();
       } else {
-        errEl.textContent = (res && res.message) || '提交工单失败';
+        errEl.textContent = (res && res.message) || t('ticket_create_failed');
         errEl.classList.remove('hidden');
       }
     };
@@ -1280,8 +1580,6 @@
 
   window.__openTicket = (id) => openTicketDetail(id);
 
-  
-  // 新增：我的邀请页面
   async function renderInvites() {
     mainView.innerHTML = `<div class="card">...</div>`;
     const [inviteRes, infoRes] = await Promise.all([
@@ -1313,12 +1611,12 @@
         <div class="card">
           <div class="stat-label">${t('invited_users_count')}</div>
           <div class="stat-value">${invitedCount}</div>
-          <div class="stat-sub">${commissionRate !== undefined && commissionRate !== null ? `${t('commission_rate_label')}：${commissionRate}%` : t('invite_title')}</div>
+          <div class="stat-sub">${commissionRate !== undefined && commissionRate !== null ? `${t('commission_rate_label')}: ${commissionRate}%` : t('invite_title')}</div>
         </div>
         <div class="card">
           <div class="stat-label">${t('commission_balance')}</div>
           <div class="stat-value">${formatMoney(commissionBalance)}</div>
-          <div class="stat-sub">${t('balance')}：${formatMoney(user.balance || 0)}</div>
+          <div class="stat-sub">${t('balance')}: ${formatMoney(user.balance || 0)}</div>
         </div>
         <div class="card">
           <div class="stat-label">${t('invite_link_label')}</div>
@@ -1378,15 +1676,14 @@
       const res = await apiRequest('/api/v1/user/invite/save', { method: 'POST' });
       btn.disabled = false;
       if (res && !res.error) {
-        showModal('成功', `<p>${t('invite_code_created')}</p>`);
+        showModal(t('success_title'), `<p>${t('invite_code_created')}</p>`);
         renderInvites();
       } else {
-        showModal('提示', `<p>${res.message || '生成邀请码失败'}</p>`);
+        showModal(t('notice_title'), `<p>${res.message || t('invite_create_failed')}</p>`);
       }
     };
   }
 
-  // 新增：使用文档页面
   async function renderDocs() {
     mainView.innerHTML = `<div class="card">...</div>`;
     const res = await apiRequest('/api/v1/user/knowledge/fetch');
@@ -1423,7 +1720,7 @@
           <h3 style="margin-bottom:6px;">${t('docs_title')}</h3>
           ${docsList.map((d, idx) => `
             <button type="button" class="doc-nav-btn ${idx === 0 ? 'active' : ''}" data-doc-idx="${idx}">
-              <div>${d.title || '未命名文档'}</div>
+              <div>${d.title || t('untitled_doc')}</div>
               ${d.category ? `<div style="font-size:11px;color:var(--text-secondary);margin-top:2px;">${d.category}</div>` : ''}
             </button>
           `).join('')}
@@ -1446,7 +1743,7 @@
           <div>
             <h2 style="font-size:20px;">${docItem.title || t('docs_title')}</h2>
             <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">
-              ${docItem.category ? `${t('doc_category_label')}：${docItem.category}` : ''}
+              ${docItem.category ? `${t('doc_category_label')}: ${docItem.category}` : ''}
               ${updatedTs ? `${docItem.category ? ' · ' : ''}${t('doc_updated_at')}${formatDate(updatedTs)}` : ''}
             </div>
           </div>

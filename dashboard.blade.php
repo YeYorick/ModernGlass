@@ -14,6 +14,12 @@
       logo: @json($logo ?? ''),
       description: @json($description ?? '')
     };
+    window.themeConfig = window.settings.theme || {};
+    (function () {
+      var savedTheme = localStorage.getItem('xboard_color_mode') || 'dark';
+      document.documentElement.classList.remove('dark', 'light');
+      document.documentElement.classList.add(savedTheme === 'light' ? 'light' : 'dark');
+    })();
   </script>
 </head>
 <body>
@@ -27,7 +33,16 @@
           <span id="brand-name" class="brand-name">{{ $title ?? 'Xboard' }}</span>
         </a>
         <div class="topbar-right">
-          <button type="button" id="btn-toggle-lang" class="ghost-pill">繁體</button>
+          <button type="button" id="btn-toggle-theme" class="ghost-pill" aria-label="切换明暗主题">☀️</button>
+
+          <div class="lang-menu-wrapper" id="lang-menu-wrapper">
+            <button type="button" id="btn-toggle-lang" class="ghost-pill" aria-expanded="false">简体 ▾</button>
+            <div id="lang-dropdown" class="user-dropdown lang-dropdown hidden">
+              <button type="button" class="dropdown-item" data-lang="zh_CN">简体中文</button>
+              <button type="button" class="dropdown-item" data-lang="zh_TW">繁體中文</button>
+              <button type="button" class="dropdown-item" data-lang="en_US">English</button>
+            </div>
+          </div>
 
           <!-- 登录后用户头像下拉菜单 -->
           <div id="user-menu-wrapper" class="user-menu-wrapper" style="display:none;">
