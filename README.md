@@ -1,4 +1,4 @@
-# HR-XB-Theme
+# ModernGlass
 
 仿照 HeroRui 制作的简易 Xboard 主题。
 
